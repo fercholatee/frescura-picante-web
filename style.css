@@ -1,0 +1,375 @@
+/* ============================================================
+   FRESCURA PICANTE — hoja de estilos
+   Paleta: amarillo sol, chamoy, mango, lima, tinta
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --sol:        #F6C744;
+  --sol-suave:  #FBE7A8;
+  --crema:      #FFFBF0;
+  --tinta:      #1A1A1A;
+  --chamoy:     #E0405B;
+  --chamoy-osc: #B82F46;
+  --mango:      #F2994A;
+  --lima:       #6FA85A;
+  --linea:      rgba(26,26,26,.12);
+
+  --display: "Baloo 2", system-ui, sans-serif;
+  --texto:   "Inter", system-ui, sans-serif;
+
+  --radio: 18px;
+  --sombra: 0 10px 30px rgba(26,26,26,.10);
+}
+
+*{ box-sizing: border-box; }
+html{ scroll-behavior: smooth; }
+body{
+  margin: 0;
+  font-family: var(--texto);
+  color: var(--tinta);
+  background: var(--crema);
+  -webkit-font-smoothing: antialiased;
+}
+img{ max-width: 100%; display: block; }
+a{ color: inherit; text-decoration: none; }
+:focus-visible{ outline: 3px solid var(--chamoy); outline-offset: 2px; }
+
+.envoltura{
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+h1, h2, h3{
+  font-family: var(--display);
+  line-height: 1.05;
+  margin: 0 0 .5em;
+}
+h1{ font-weight: 800; letter-spacing: -.01em; }
+h2{ font-weight: 700; }
+p{ line-height: 1.6; margin: 0 0 1em; }
+
+.eyebrow{
+  font-family: var(--texto);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: .75rem;
+  color: var(--chamoy-osc);
+}
+
+/* ---------- Encabezado / navegación ---------- */
+.encabezado{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--sol);
+  border-bottom: 3px solid var(--tinta);
+}
+.encabezado .envoltura{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  gap: 16px;
+}
+.marca{
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.marca .llama{ font-size: 1.1rem; }
+
+.nav-principal{
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.nav-principal a{
+  font-weight: 600;
+  font-size: .92rem;
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: background .15s ease, transform .15s ease;
+}
+.nav-principal a:hover{ background: rgba(26,26,26,.08); }
+.nav-principal a.activo{
+  background: var(--tinta);
+  color: var(--sol);
+}
+
+/* ---------- Divisor "goteo" — elemento de firma ---------- */
+.goteo{
+  display: block;
+  width: 100%;
+  height: 46px;
+  margin-top: -1px;
+}
+.goteo--mango{ color: var(--mango); }
+.goteo--chamoy{ color: var(--chamoy); }
+.goteo--sol{ color: var(--sol); }
+.goteo--crema{ color: var(--crema); }
+
+/* ---------- Héroe ---------- */
+.heroe{
+  background: var(--sol);
+  position: relative;
+  overflow: hidden;
+}
+.heroe .envoltura{
+  padding-top: 64px;
+  padding-bottom: 96px;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 40px;
+  align-items: center;
+}
+.heroe h1{ font-size: clamp(2.4rem, 5vw, 3.6rem); }
+.heroe .lead{ font-size: 1.15rem; max-width: 36ch; }
+.heroe-arte{ position: relative; }
+
+.boton{
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 14px 26px;
+  border-radius: 999px;
+  border: 3px solid var(--tinta);
+  background: var(--tinta);
+  color: var(--sol);
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.boton:hover{ transform: translateY(-2px); box-shadow: var(--sombra); }
+.boton--contorno{
+  background: transparent;
+  color: var(--tinta);
+}
+
+/* ---------- Secciones ---------- */
+section{ padding: 72px 0; }
+.seccion--crema{ background: var(--crema); }
+.seccion--mango{ background: var(--sol-suave); }
+
+.encabezado-seccion{
+  max-width: 56ch;
+  margin-bottom: 40px;
+}
+
+.rejilla{
+  display: grid;
+  gap: 24px;
+}
+.rejilla--3{ grid-template-columns: repeat(3, 1fr); }
+.rejilla--2{ grid-template-columns: repeat(2, 1fr); }
+
+.tarjeta{
+  background: #fff;
+  border: 2px solid var(--tinta);
+  border-radius: var(--radio);
+  padding: 28px;
+  box-shadow: var(--sombra);
+}
+.tarjeta h3{ font-size: 1.2rem; margin-bottom: .35em; }
+.tarjeta .num{
+  font-family: var(--display);
+  font-weight: 800;
+  color: var(--chamoy);
+  font-size: 1.6rem;
+  display: block;
+  margin-bottom: 6px;
+}
+
+/* ---------- Tablas ---------- */
+table{
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: var(--radio);
+  overflow: hidden;
+  border: 2px solid var(--tinta);
+}
+th, td{
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--linea);
+  font-size: .95rem;
+}
+th{
+  background: var(--tinta);
+  color: var(--sol);
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+tr:last-child td{ border-bottom: none; }
+tr:nth-child(even) td{ background: var(--crema); }
+
+/* ---------- Etiquetas de precio ---------- */
+.precios{
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 28px 0;
+}
+.precio-pastilla{
+  background: var(--mango);
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-family: var(--display);
+  font-weight: 700;
+}
+
+/* ---------- Pasos numerados (proceso real) ---------- */
+.pasos{ list-style: none; margin: 0; padding: 0; counter-reset: paso; }
+.pasos li{
+  counter-increment: paso;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 18px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--linea);
+}
+.pasos li:last-child{ border-bottom: none; }
+.pasos li::before{
+  content: counter(paso);
+  font-family: var(--display);
+  font-weight: 800;
+  background: var(--chamoy);
+  color: #fff;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ---------- Equipo ---------- */
+.persona{
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.avatar{
+  width: 52px; height: 52px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--chamoy);
+  border: 2px solid var(--tinta);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display);
+  font-weight: 800;
+  color: #fff;
+}
+
+/* ---------- Mockup de publicación social ---------- */
+.post-social{
+  background: #fff;
+  border: 2px solid var(--tinta);
+  border-radius: var(--radio);
+  max-width: 380px;
+  overflow: hidden;
+  box-shadow: var(--sombra);
+}
+.post-social__cabecera{
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--linea);
+  font-weight: 700; font-size: .9rem;
+}
+.post-social__cabecera .punto{
+  width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--chamoy), var(--mango));
+}
+.post-social__imagen{
+  aspect-ratio: 1/1;
+  background: linear-gradient(135deg, var(--mango) 0%, var(--sol) 45%, var(--chamoy) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--display);
+  font-weight: 800;
+  color: #fff;
+  font-size: 1.4rem;
+  text-align: center;
+  padding: 20px;
+}
+.post-social__cuerpo{ padding: 16px; font-size: .92rem; }
+.post-social__cuerpo .hashtags{ color: var(--chamoy-osc); font-weight: 600; }
+
+/* ---------- Redes / contacto ---------- */
+.redes{
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.red{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 2px solid var(--tinta);
+  border-radius: 999px;
+  font-weight: 700;
+  background: #fff;
+  transition: background .15s ease, transform .15s ease;
+}
+.red:hover{ background: var(--sol); transform: translateY(-2px); }
+
+.qr-caja{
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: #fff;
+  border: 2px dashed var(--tinta);
+  border-radius: var(--radio);
+  padding: 22px;
+  flex-wrap: wrap;
+}
+.qr-caja svg{ flex-shrink: 0; }
+
+/* ---------- Pie de página ---------- */
+.pie{
+  background: var(--tinta);
+  color: var(--sol-suave);
+  padding: 48px 0 28px;
+}
+.pie .envoltura{
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 32px;
+}
+.pie h3{ color: var(--sol); font-size: 1rem; margin-bottom: .6em; }
+.pie a{ display: block; padding: 4px 0; color: var(--sol-suave); opacity: .9; }
+.pie a:hover{ opacity: 1; text-decoration: underline; }
+.pie .copy{
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,.15);
+  font-size: .82rem;
+  opacity: .75;
+}
+
+/* ---------- Utilidades ---------- */
+.centro{ text-align: center; }
+.mt-0{ margin-top: 0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px){
+  .heroe .envoltura{ grid-template-columns: 1fr; padding-top: 40px; }
+  .rejilla--3, .rejilla--2{ grid-template-columns: 1fr; }
+  .pie .envoltura{ grid-template-columns: 1fr; }
+  .nav-principal{ gap: 2px; }
+  .nav-principal a{ padding: 8px 10px; font-size: .85rem; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ transition: none !important; scroll-behavior: auto !important; }
+}
